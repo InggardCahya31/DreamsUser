@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Web Penggemar Buku - Dreams</title>
+<style>
+    /* Reset & body */
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background-color: #f8d6f0;
+        color: #333;
+    }
+    /* Navigation */
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        padding: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        background-color: transparent;
+        background: rgba(255 255 255 / 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    nav a {
+        text-decoration: none;
+        color: #6a0dad;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        transition: border-bottom 0.3s;
+        padding-bottom: 4px;
+    }
+    nav a:hover, nav a.active {
+        border-bottom: 2px solid #6a0dad;
+    }
+    /* Hero */
+    .hero {
+        width: 100%;
+        height: 380px;
+        background-image: url('Dreams.png');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 70px;
+        font-weight: 600;
+        font-style: italic;
+        font-family: serif;
+        text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    /* Section title */
+    h1.section-title {
+        text-align: center;
+        font-size: 40px;
+        margin-top: 40px;
+        color: #6a0dad;
+    }
+    /* Cards container */
+    .cards {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+        padding: 0 20px;
+    }
+    .card {
+        background-color: pink;
+        border-radius: 12px;
+        padding: 20px;
+        width: 320px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        color: #4a004a;
+    }
+    .card.alt {
+        background-color: #f7a3a3;
+    }
+    /* Sections common */
+    section {
+        padding: 20px;
+        max-width: 900px;
+        margin: 20px auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgb(106 13 173 / 0.3);
+    }
+    /* Hidden section by default */
+    section.hidden {
+        display: none;
+    }
+    /* Form styling */
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 400px;
+    }
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    select {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 1.5px solid #6a0dad;
+        resize: vertical;
+    }
+    textarea {
+        min-height: 100px;
+    }
+    button {
+        background-color: #6a0dad;
+        color: white;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        padding: 12px;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+    }
+    button:hover {
+        background-color: #450069;
+    }
+    /* Login Section Background */
+    #login {
+        background: url('Dreams.png') no-repeat center center/cover;
+        color: white;
+        text-shadow: 0 0 5px rgba(0,0,0,0.7);
+        border-radius: 12px;
+        padding: 60px 20px 40px 20px;
+        max-width: 480px;
+        margin: 40px auto;
+        box-shadow: 0 8px 20px rgba(106,13,173,0.6);
+    }
+    #login form {
+        background-color: rgba(0,0,0,0.55);
+        padding: 25px;
+        border-radius: 10px;
+    }
+    #login input,
+    #login textarea {
+        background: transparent;
+        color: white;
+        border: 1px solid white;
+    }
+    #login input::placeholder,
+    #login textarea::placeholder {
+        color: #ddd;
+    }
+    #login p#loginStatus {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: 600;
+    }
+    /* Review List */
+    #reviewList,
+    #chatMessages,
+    #bookList {
+        list-style: none;
+        padding-left: 0;
+        max-height: 240px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fafafa;
+    }
+    #reviewList li,
+    #chatMessages li,
+    #bookList li {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+    }
+    #reviewList li:last-child,
+    #chatMessages li:last-child,
+    #bookList li:last-child {
+        border-bottom: none;
+    }
+    /* Chat area */
+    #chatArea {
+        margin-top: 15px;
+    }
+    #chatInput {
+        padding: 10px;
+        width: calc(100% - 90px);
+        border: 1.5px solid #6a0dad;
+        border-radius: 6px 0 0 6px;
+        font-size: 16px;
+    }
+    #chatArea button {
+        width: 80px;
+        border-radius: 0 6px 6px 0;
+        margin-top: 0;
+    }
+    /* Responsive */
+    @media(max-width: 720px) {
+        .cards {
+            flex-direction: column;
+            align-items: center;
+        }
+        .card {
+            width: 90%;
+        }
+        #login {
+            margin: 20px;
+            padding: 40px 20px;
+        }
+        #login form {
+            max-width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+    <nav>
+        <a href="#" id="navLogin" class="active">Login</a>
+        <a href="#" id="navHome">Home</a>
+        <a href="#" id="navRecommend">Recommendations</a>
+        <a href="#" id="navCommunity">Community</a>
+        <a href="#" id="navLibrary">Library</a>
+    </nav>
+
+    <div class="hero" style="display:none;">
+    </div>
+
+    <!-- LOGIN -->
+    <section id="login">
+        <h2>Login User</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <button type="submit">Login</button>
+        </form>
+        <p id="loginStatus"></p>
+    </section>
+
+    <!-- HOME -->
+    <section id="home" class="hidden">
+        <h1 class="section-title">Home</h1>
+        <div class="cards">
+            <div class="card">
+                <h3>Ceritakan Karya yang sedang kamu baca:</h3>
+                <form id="reviewForm">
+                    <input type="text" id="bookTitle" placeholder="Judul Buku" required />
+                    <textarea id="story" placeholder="Ceritakan pengalaman membaca buku ini" required></textarea>
+                    <textarea id="review" placeholder="Review buku (rating 1-5)" required></textarea>
+                    <button type="submit">Kirim Review</button>
+                </form>
+            </div>
+            <div class="card alt">
+                <h3>Review Buku Anda</h3>
+                <ul id="reviewList"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECOMMEND -->
+    <section id="recommend" class="hidden">
+        <h1 class="section-title">Book Recommendations</h1>
+        <p style="text-align:center;">Pilih genre:</p>
+        <div style="text-align:center;margin-bottom:20px;">
+            <button onclick="showGenre('novel')">Novel</button>
+            <button onclick="showGenre('komik')">Komik</button>
+        </div>
+        <div id="genreContent" style="max-width:600px;margin:0 auto;"></div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="hidden">
+        <h1 class="section-title">Reader Community</h1>
+        <p>Pilih penulis untuk bergabung chat:</p>
+        <select id="authorSelect">
+            <option value="author1">tx421cph</option> 
+            <option value="author2">ElAlicia</option> 
+            <option value="author3">gigrey</option> 
+            <option value="author4">Hong Heesu</option> 
+            <option value="author5">Hanirim</option>
+        </select>
+        <button onclick="joinChat()">Gabung Chat</button>
+        <div id="chatArea" class="hidden">
+            <h3>Chat Grup</h3>
+            <ul id="chatMessages"></ul>
+            <div style="display:flex; gap:5px;">
+                <input type="text" id="chatInput" placeholder="Ketik pesan" />
+                <button onclick="sendMessage()">Kirim</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="library" class="hidden">
+        <h1 class="section-title">Library - Perpustakaan Virtual</h1>
+        <form id="addBookForm" style="max-width:400px;">
+            <input type="text" id="addBookTitle" placeholder="Judul Buku" required />
+            <input type="text" id="addAuthor" placeholder="Penulis" required />
+            <button type="submit">Tambah ke Library</button>
+        </form>
+        <h3>Buku Anda</h3>
+        <ul id="bookList"></ul>
+    </section>
+
+<script>
+    // Global variables & localStorage
+    let currentUser = localStorage.getItem('currentUser') || null;
+    let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+    let books = JSON.parse(localStorage.getItem('books')) || [];
+    let chats = JSON.parse(localStorage.getItem('chats')) || { author1: [], author2: [] };
+    let votes = JSON.parse(localStorage.getItem('votes')) || { novel: {}, komik: {} };
+
+    // DOM elements
+    const sections = {
+        login: document.getElementById('login'),
+        home: document.getElementById('home'),
+        recommend: document.getElementById('recommend'),
+        community: document.getElementById('community'),
+        library: document.getElementById('library')
+    };
+    const navLinks = {
+        login: document.getElementById('navLogin'),
+        home: document.getElementById('navHome'),
+        recommend: document.getElementById('navRecommend'),
+        community: document.getElementById('navCommunity'),
+        library: document.getElementById('navLibrary')
+    };
+
+    // Navigation handling
+    for (const key in navLinks) {
+        navLinks[key].addEventListener('click', (e) => {
+            e.preventDefault();
+            if (key === 'home' && !currentUser) {
+                alert('Silakan login terlebih dahulu.');
+                showSection('login');
+                return;
+            }
+            showSection(key);
+            setActiveNav(key);
+        });
+    }
+
+    function setActiveNav(key) {
+        Object.values(navLinks).forEach(link => link.classList.remove('active'));
+        if(navLinks[key]) navLinks[key].classList.add('active');
+    }
+
+    function showSection(key) {
+        for (const sec in sections) {
+            if (sec === key) {
+                sections[sec].classList.remove('hidden');
+            } else {
+                sections[sec].classList.add('hidden');
+            }
+        }
+        // Hero show only on Home after login
+        if(key === 'home') {
+            document.querySelector('.hero').style.display = 'flex';
+        } else {
+            document.querySelector('.hero').style.display = 'none';
+        }
+    }
+
+    // Initial show login or home if already login
+    if(currentUser) {
+        showSection('home');
+        setActiveNav('home');
+        displayReviews();
+        displayBooks();
+    } else {
+        showSection('login');
+        setActiveNav('login');
+    }
+
+    // LOGIN form submit
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const u = document.getElementById('username').value.trim();
+        const p = document.getElementById('password').value.trim();
+        if(u && p) {
+            currentUser = u;
+            localStorage.setItem('currentUser', currentUser);
+            document.getElementById('loginStatus').textContent = 'Login berhasil! Selamat datang, ' + currentUser;
+            showSection('home');
+            setActiveNav('home');
+            displayReviews();
+            displayBooks();
+        } else {
+            document.getElementById('loginStatus').textContent = 'Username dan password wajib diisi.';
+        }
+    });
+
+    // HOME: Add review
+    document.getElementById('reviewForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const title = document.getElementById('bookTitle').value.trim();
+        const story = document.getElementById('story').value.trim();
+        const reviewText = document.getElementById('review').value.trim();
+        if(title && story && reviewText) {
+            reviews.push({ user: currentUser, title, story, review: reviewText });
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+            displayReviews();
+            this.reset();
+        }
+    });
+
+    function displayReviews() {
+        const list = document.getElementById('reviewList');
+        if(reviews.length === 0) {
+            list.innerHTML = '<li>Belum ada review.</li>';
+            return;
+        }
+        list.innerHTML = '';
+        reviews.forEach(r => {
+            list.innerHTML += `<li><strong>${r.title}</strong> oleh <em>${r.user}</em>: <br>“${r.story}”<br><strong>Review:</strong> ${r.review}</li>`;
+        });
+    }
+
+    // RECOMMEND: Show genre top books (static example + votes simulation)
+    function showGenre(genre){
+        // Sample books data (top 10 simplified)
+        const sampleBooks = genre === 'novel' ? [
+            {key:'b1', title:'" DEAR J " oleh tx421cph', link:'https://www.wattpad.com/story/162526316?utm_source=android&utm_medium=whatsapp&utm_content=story_info&wp_page=story_details_button&wp_uname=LaAgustina0'}, 
+            {key:'b2', title:'" After DEAR J " oleh tx421cph ', link:'https://www.wattpad.com/story/172828847?utm_source=android&utm_medium=whatsapp&utm_content=share_reading&wp_page=reading_list_details&wp_uname=LaAgustina0'}, 
+            {key:'b3', title:'" WITH J : after he left me " oleh tx421cph', link:'https://www.wattpad.com/story/177506660?utm_source=android&utm_medium=whatsapp&utm_content=share_reading&wp_page=reading_list_details&wp_uname=LaAgustina0'}, 
+            {key: 'b4', title: '"MADA (Complete)" oleh gigrey', link: 'https://www.wattpad.com/story/155815373?utm_source=android&utm_medium=com.whatsapp&utm_content=share_reading&wp_page=library&wp_uname=yujwi12'}, 
+            {key: 'b5', title: ' "RENJANA⚜ ✔" oleh ElAlicia', link: ' https://www.wattpad.com/story/185184519?utm_source=android&utm_medium=com.whatsapp&utm_content=share_reading&wp_page=library&wp_uname=yujwi12'} 
+        ] :
+         [ 
+            {key:'b1', title:'"Eleceed - Kisah Asli Animasi" oleh ZHENA , Jeho Son', link:'https://www.webtoons.com/id/fantasy/eleceed/list?title_no=2034'}, 
+            {key:'b2', title:'"High School Soldier" oleh YC , rak hyun', link:'https://www.webtoons.com/id/action/high-school-soldier/list?title_no=2367'}, 
+            {key:'b3', title:'"Suddenly, I Became a Princess" oleh Plutus , Spoon ', link:'https://www.webtoons.com/id/romantic-fantasy/became-a-princess/list?title_no=1588'}, 
+            {key:'b4', title:'"The Villainess Is a Marionette" oleh manggle , Hanirim', link:'https://www.webtoons.com/id/romantic-fantasy/the-villainess-is-a-marionette/list?title_no=9038'}, 
+            {key:'b5', title:'"Ayah, Aku Tidak Mau Menikah!" oleh Roal , yuri , MYRRHA , Hong Heesu', link:'https://www.webtoons.com/id/romantic-fantasy/ayah-aku-tidak-mau-menikah/list?title_no=8606'}
+        ];
+        // Simulate vote count if missing
+        sampleBooks.forEach(b=>{
+            if(!votes[genre][b.key]) votes[genre][b.key] = Math.floor(Math.random()*100);
+        });
+        localStorage.setItem('votes', JSON.stringify(votes));
+
+        // Sort descending votes
+        sampleBooks.sort((a,b)=>votes[genre][b.key] - votes[genre][a.key]);
+
+        const container = document.getElementById('genreContent');
+        let html = '<ul style="list-style:none;padding-left:0;">';
+        sampleBooks.forEach(b=>{
+            html += `<li style="margin-bottom:12px;font-size:16px;">
+                ${b.title} <strong>(Votes: ${votes[genre][b.key]})</strong> &nbsp;
+                <a href="${b.link}" target="_blank" style="color:#6a0dad;text-decoration:none;">Baca di sini</a>
+            </li>`;
+        });
+        html += '</ul>';
+        container.innerHTML = html;
+    }
+
+    // COMMUNITY: Chat room simulation
+    function joinChat(){
+        const author = document.getElementById('authorSelect').value;
+        if(!currentUser){
+            alert('Silakan login terlebih dahulu untuk bergabung chat.');
+            return;
+        }
+        document.getElementById('chatArea').classList.remove('hidden');
+        displayMessages(author);
+    }
+    function sendMessage(){
+        const author = document.getElementById('authorSelect').value;
+        const inp = document.getElementById('chatInput');
+        const msg = inp.value.trim();
+        if(msg){
+            chats[author].push({user: currentUser, msg});
+            localStorage.setItem('chats', JSON.stringify(chats));
+            displayMessages(author);
+            inp.value = '';
+        }
+    }
+    function displayMessages(author){
+        const chatUl = document.getElementById('chatMessages');
+        chatUl.innerHTML = '';
+        chats[author].forEach(c=>{
+            chatUl.innerHTML += `<li><strong>${c.user}:</strong> ${c.msg}</li>`;
+        });
+    }
+
+    // LIBRARY: Add book
+    document.getElementById('addBookForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const title = document.getElementById('addBookTitle').value.trim();
+        const author = document.getElementById('addAuthor').value.trim();
+        if(title && author){
+            books.push({ title, author });
+            localStorage.setItem('books', JSON.stringify(books));
+            displayBooks();
+            this.reset();
+        }
+    });
+    function displayBooks(){
+        const list = document.getElementById('bookList');
+        if(books.length === 0) {
+            list.innerHTML = '<li>Belum ada buku di library.</li>';
+            return;
+        }
+        list.innerHTML = '';
+        books.forEach(b=>{
+            list.innerHTML += `<li>${b.title} oleh <em>${b.author}</em></li>`;
+        });
+    }
+</script>
+</body>
+</html>
